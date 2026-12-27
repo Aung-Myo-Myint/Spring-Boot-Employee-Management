@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Registration</title>
+</head>
+<body>
+	<h1>Registration</h1>
+	<form action="" method="post">
+		<p>Your Email</p>
+		<input type="email" name="email" placeholder="Please input your email" required>
+
+		<p>Password</p>
+		<input type="password" name="password" placeholder="Please input your password" required>
+
+		<p>
+			Department:
+			<select name="departmentId" required>
+				<option value="">Select Department (Tempo data, fixin later)</option> <br>
+				<option value="1">IT</option>
+				<option value="2">HR</option>
+				<option value="3">Finance</option>
+				<option value="4">Marketing</option>
+			</select>
+		</p>
+
+		<input type="submit" name="btnSubmit" value="Submit">
+	</form>
+</body>
+</html>

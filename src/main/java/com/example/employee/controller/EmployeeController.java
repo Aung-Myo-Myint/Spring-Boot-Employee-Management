@@ -75,4 +75,18 @@ public class EmployeeController {
 	
 	
 	
+	
+	
+	
+	@GetMapping("/delete/{id}")
+	public String deleteEmployee(@PathVariable int id) {
+	    int result = employeeRepository.deleteEmployee(id);
+	    System.out.println("Done");
+	    return "redirect:/list";
+	}
+
+	
+	
+	
+	
 }
