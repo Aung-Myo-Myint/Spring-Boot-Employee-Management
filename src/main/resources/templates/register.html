@@ -1,30 +1,99 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-<meta charset="UTF-8">
-<title>Registration</title>
+    <meta charset="UTF-8">
+    <title>Registration</title>
 </head>
 <body>
-	<h1>Registration</h1>
-	<form action="" method="post">
-		<p>Your Email</p>
-		<input type="email" name="email" placeholder="Please input your email" required>
+    <h1>Registration</h1>
 
-		<p>Password</p>
-		<input type="password" name="password" placeholder="Please input your password" required>
 
-		<p>
-			Department:
-			<select name="departmentId" required>
-				<option value="">Select Department (Tempo data, fixin later)</option> <br>
-				<option value="1">IT</option>
-				<option value="2">HR</option>
-				<option value="3">Finance</option>
-				<option value="4">Marketing</option>
-			</select>
-		</p>
 
-		<input type="submit" name="btnSubmit" value="Submit">
-	</form>
+    <p id="errorMessage" style="color: red;" role="alert"></p>
+
+
+
+    <form id="register" th:action="@{/register}" method="post">
+        <div>
+            <label for="email">Your Email</label><br>
+            <input type="email" id="email" name="email" placeholder="Please input your email" required>
+        </div>
+        <br>
+
+        <div>
+            <label for="password">Password</label><br>
+            <input type="password" id="password" name="password" placeholder="Please input your password" required>
+        </div>
+        <br>
+
+        <div>
+            <label for="confirmPassword">Confirm your password</label><br>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Please confirm your password" required>
+        </div>
+        <br>
+
+        <div>
+            <label for="departmentId">Department</label>
+            <select id="departmentId" name="departmentId" required>
+                <option value="">Select Department (Temp data, fixing later)</option>
+                <option value="1">IT</option>
+                <option value="2">HR</option>
+                <option value="3">Finance</option>
+                <option value="4">Marketing</option>
+            </select>
+        </div>
+        <br>
+
+        <input type="submit" name="btnSubmit" value="Submit">
+        <br><br>
+        <a th:href="@{/login}">Login?</a>
+    </form>
+
+    <script>
+        var form = document.getElementById("register"); //grabs form data
+        var password = document.getElementById("password"); //grabs input password field
+        var confirmPassword = document.getElementById("confirmPassword"); //grabs confirm field
+        var department = document.getElementById("departmentId"); //grabs select data
+        var errorMessage = document.getElementById("errorMessage"); //for the error alert 
+
+        function clearError() {
+        	errorMessage.textContent = ""; //empties the error message "p" tag
+        } //remove the error line
+
+        
+        
+        
+        password.addEventListener("input", clearError); //clears the error popup whenever user types in inputs
+        confirmPassword.addEventListener("input", clearError); //same
+        department.addEventListener("change", clearError); //same +1
+
+        
+        
+        
+        
+        form.addEventListener("submit", function (event) {
+            clearError();
+
+            if (password.value.length < 8) {
+                event.preventDefault();
+                errorMessage.textContent = "Your password must be at least 8 characters!!";
+                password.focus(); //shows where to fix
+                return;
+            }
+
+            if (password.value !== confirmPassword.value) {
+                event.preventDefault();
+                errorMessage.textContent = "Passwords do not match!!";
+                confirmPassword.focus(); //shows where to fix
+                return;
+            }
+
+            if (!department.value) {
+                event.preventDefault();
+                errorMessage.textContent = "Select a department!!!";
+                department.focus(); //shows where to fix
+            }
+        });
+    </script>
 </body>
 </html>
